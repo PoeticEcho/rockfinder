@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>암석 탐험대</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="암석 탐험대">
+  <meta property="og:description" content="암석과 광물을 관찰하고 자유실험에서 성질을 비교해 보세요.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://poeticecho.github.io/rockfinder/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="어두운 동굴에서 조명을 받아 빛나는 결정과 암석 탐험대 제목.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://poeticecho.github.io/rockfinder/og.png">
+  <meta name="twitter:image:alt" content="어두운 동굴에서 조명을 받아 빛나는 결정과 암석 탐험대 제목.">
+  <meta name="description" content="암석과 광물을 관찰하고 화성암 6종의 알갱이와 색을 비교해 보세요.">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="investigation.css">
+  <link rel="stylesheet" href="speed-quiz.css">
+
+</head>
+<body class="h-[100dvh] w-screen overflow-hidden flex flex-col items-center justify-center p-1 sm:p-2.5">
+
+  <main id="start-screen" class="expedition-home" aria-labelledby="expedition-title">
+    <img class="expedition-backdrop" src="assets/expedition-hero.webp"
+      srcset="assets/expedition-hero-small.webp 768w, assets/expedition-hero.webp 1440w"
+      sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" width="1440" height="960" fetchpriority="high">
+    <div class="expedition-shell">
+      <header class="expedition-header">
+        <p class="expedition-brand"><span class="expedition-emblem" aria-hidden="true">✦</span> 어린이 지질 탐사 기지</p>
+        <dl class="expedition-progress" aria-label="나의 탐험 기록">
+          <div><dt>발견</dt><dd id="start-discovered-count">—</dd></div>
+          <div class="expedition-score"><dt>최고</dt><dd><span id="start-best-score">0</span>점</dd></div>
+        </dl>
+      </header>
+      <div class="expedition-console">
+        <div class="expedition-intro">
+          <h1 id="expedition-title" tabindex="-1">암석 <em>탐험대</em></h1>
+          <p>단서를 모아 돌의 정체를 밝혀라!</p>
+        </div>
+        <div class="expedition-controls">
+          <nav class="expedition-menu" aria-label="탐험 메뉴">
+            <button type="button" id="expedition-investigate" class="expedition-choice expedition-choice-main" aria-haspopup="dialog" aria-controls="expedition-modes">
+              <img src="assets/interface/magnify.png" alt="" width="44" height="44">
+              <span><strong>수사</strong><small>미스터리 표본의 정체 찾기</small></span>
+            </button>
+            <button type="button" class="expedition-choice" data-start-view="free">
+              <img src="assets/interface/magnet.png" alt="" width="32" height="32"><strong>자유실험</strong>
+            </button>
+            <button type="button" id="start-guide-btn" class="expedition-choice" data-start-view="guide">
+              <img src="assets/interface/clues.png" alt="" width="32" height="32"><strong>도감</strong>
+            </button>
+            <button type="button" id="expedition-lab" class="expedition-choice" aria-haspopup="dialog" aria-controls="expedition-activities">
+              <img src="assets/interface/acid.png" alt="" width="32" height="32"><strong>실험실</strong>
+            </button>
+          </nav>
+        </div>
+      </div>
+      <button id="expedition-spotlight" type="button" class="expedition-example" hidden>
+        <img alt="" width="100" height="75" decoding="async">
+        <span class="expedition-example-copy">
+          <span class="expedition-example-label">쓰임새 한 장</span>
+          <strong id="expedition-example-title"></strong>
+        </span>
+        <span class="expedition-example-link" aria-hidden="true">도감 보기</span>
+      </button>
+    </div>
+
+    <dialog id="expedition-modes" class="expedition-dialog" aria-labelledby="expedition-modes-title">
+      <div class="expedition-dialog-header">
+        <h2 id="expedition-modes-title" tabindex="-1" autofocus>수사 모드 선택</h2>
+        <form method="dialog"><button type="submit" class="expedition-dialog-close" aria-label="수사 모드 선택 닫기">×</button></form>
+      </div>
+      <div class="expedition-modes-grid">
+        <button type="button" id="mode-basic-btn" class="expedition-mode expedition-mode-recommended" data-start-mode="basic">
+          <strong>초급 탐정</strong><small>표본 10종 · 시간 제한 없음</small>
+        </button>
+        <button type="button" id="mode-mohs-btn" class="expedition-mode" data-start-mode="mohs">
+          <strong>모스 굳기</strong><small>표준 광물 10종</small>
+        </button>
+        <button type="button" id="mode-advanced-btn" class="expedition-mode" data-start-mode="advanced">
+          <strong>수석 탐정</strong><small id="mode-advanced-count">전체 표본</small>
+        </button>
+        <button type="button" id="mode-timeattack-btn" class="expedition-mode" data-start-mode="timeattack">
+          <strong>스피드 챌린지</strong><small>90초 도전</small>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="expedition-activities" class="expedition-dialog" aria-labelledby="expedition-activities-title">
+      <div class="expedition-dialog-header">
+        <h2 id="expedition-activities-title" tabindex="-1" autofocus>실험실</h2>
+        <form method="dialog"><button type="submit" class="expedition-dialog-close" aria-label="실험실 닫기">×</button></form>
+      </div>
+      <div class="expedition-activities-grid">
+        <button type="button" id="start-speed-quiz" class="expedition-activity" data-open-speed-quiz aria-haspopup="dialog" aria-controls="speed-quiz">
+          <span class="expedition-activity-icon" aria-hidden="true">❔</span>
+          <strong>스피드 퀴즈</strong>
+        </button>
+        <button type="button" class="expedition-activity" data-start-view="compare">
+          <span class="expedition-activity-icon" aria-hidden="true">🧪</span>
+          <strong>모스 굳기 비교실</strong>
+        </button>
+        <button type="button" class="expedition-activity" data-start-view="songs">
+          <span class="expedition-activity-icon" aria-hidden="true">🎵</span>
+          <strong>과학송</strong>
+        </button>
+      </div>
+    </dialog>
+  </main>
+
+  <dialog id="speed-quiz" aria-labelledby="speed-quiz-title">
+    <div class="speed-quiz-header">
+      <h2 id="speed-quiz-title">⚡ 스피드 퀴즈</h2>
+      <form method="dialog"><button type="submit" class="speed-close" aria-label="스피드 퀴즈 닫기">×</button></form>
+    </div>
+    <div id="speed-play">
+      <div class="speed-meter">
+        <p id="speed-position"></p>
+        <span id="speed-first-try"></span>
+      </div>
+      <progress id="speed-progress" aria-label="이번 라운드 진행률" value="0" max="10"></progress>
+      <div class="speed-prompt-wrap">
+        <div id="speed-mascot" class="speed-mascot" aria-hidden="true"><span></span></div>
+        <h3 id="speed-prompt" tabindex="-1"></h3>
+      </div>
+      <div id="speed-choices" class="speed-answers" role="group" aria-label="정답 선택">
+        <button type="button"></button>
+        <button type="button"></button>
+      </div>
+      <div class="speed-actions">
+        <button type="button" id="speed-hint-toggle" aria-expanded="false" aria-controls="speed-hint">힌트</button>
+        <div id="speed-status" role="status" aria-live="polite"></div>
+      </div>
+      <p id="speed-hint" class="speed-hint" hidden></p>
+    </div>
+    <div id="speed-summary" class="speed-summary" hidden>
+      <h3 id="speed-result-title" tabindex="-1">라운드 완료!</h3>
+      <p id="speed-result"></p>
+      <button type="button" id="speed-new-round">다음 라운드</button>
+    </div>
+    <div id="speed-review" class="speed-review" hidden>
+      <b id="speed-review-title"></b>
+      <p id="speed-review-explanation"></p>
+    </div>
+  </dialog>
+
+  <!-- ==================== 메인 앱 화면 ==================== -->
+  <div id="app-screen" class="hidden w-full max-w-6xl h-full max-h-[940px] bg-white rounded-2xl sm:rounded-3xl shadow-2xl border-2 sm:border-4 border-teal-500 overflow-hidden flex-col">
+
+    <header class="app-header">
+      <div class="app-status">
+        <button id="menu-toggle" type="button" aria-controls="app-menu" aria-expanded="false">☰ 메뉴</button>
+        <span class="app-title">암석 탐험대</span>
+        <span id="mode-badge">초급 모드</span>
+        <span class="mobile-detective-title" aria-hidden="true">수사</span>
+        <span id="timer-badge" class="hidden">⏱️ 90s</span>
+        <span id="rank-badge">🥉 견습 탐정</span>
+        <span class="app-score">점수 <span id="score-val">0</span></span>
+        <span class="app-streak">🔥 <span id="streak-val">0</span>연속</span>
+      </div>
+      <div id="app-menu">
+        <button id="home-btn" type="button" aria-label="처음으로" title="처음으로">🏠</button>
+        <nav aria-label="주 메뉴">
+          <button id="tab-lab" type="button">수사</button>
+          <button id="tab-guide" type="button">도감</button>
+          <button id="tab-compare" type="button">굳기</button>
+          <button id="tab-songs" type="button">과학송</button>
+          <button id="tab-speed-quiz" type="button" data-open-speed-quiz aria-haspopup="dialog" aria-controls="speed-quiz">스피드 <wbr>퀴즈</button>
+        </nav>
+        <button id="mute-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <span id="lab-home" hidden></span>
+    <main id="lab-view" class="flex-1 min-h-0 p-2 sm:p-3.5 flex flex-col md:grid md:grid-cols-2 gap-2 md:gap-4 overflow-hidden">
+
+      <!-- 왼쪽(50%): 표본 관찰실 & 6대 실험 도구 -->
+      <section id="observation-panel" class="flex flex-col min-h-0 gap-1.5 sm:gap-2.5 shrink-0 md:shrink md:h-full">
+        <header class="investigation-stage-heading">
+          <div class="investigation-stage-name">
+            <img class="investigation-case-mark" src="assets/investigation/case-mark.webp" alt="" width="44" height="44">
+            <div>
+              <span id="case-number" class="investigation-case">사건 #1</span>
+              <h2 class="investigation-title">표본 관찰대</h2>
+            </div>
+          </div>
+          <div class="investigation-observation-actions">
+            <button id="loupe-toggle-btn" class="hidden text-xs rounded-full border font-bold">🔍 루페 ON</button>
+            <span id="test-counter" class="bg-orange-100 text-orange-800 border border-orange-200 text-xs px-2.5 py-1 rounded-full font-extrabold">기회: 5회</span>
+          </div>
+        </header>
+
+        <div id="free-controls" class="free-only">
+          <label for="free-specimen">실험할 표본</label>
+          <select id="free-specimen"></select>
+          <button id="reset-free-btn" class="learning-btn">표본 초기화</button>
+        </div>
+
+        <!-- 표본 관찰 영역 -->
+        <div id="image-frame" class="relative w-full h-[27dvh] min-h-[165px] md:h-auto md:flex-1 md:min-h-0 bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner select-none touch-none">
+          <img id="mineral-image" alt="미스터리 지질 표본" referrerpolicy="no-referrer" class="w-full h-full object-contain transition-all duration-500" style="filter: blur(11px);" />
+
+          <div class="investigation-photo-label absolute top-2 left-2 z-20 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full">
+            <span id="photo-clarity-label">흐림 모드 (돋보기로 관찰!)</span>
+          </div>
+
+
+          <!-- 인터랙티브 대형 투명 PNG 루페 -->
+          <div id="loupe-wrapper">
+            <div id="loupe-lens"></div>
+            <img id="loupe-frame-img" src="assets/tools/loupe.png" alt="루페 돋보기" />
+          </div>
+
+          <!-- 실험 애니메이션 레이어 -->
+          <div id="case-marks" aria-hidden="true"></div><div id="anim-layer" aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+          <!-- 상태 토스트 -->
+          <div id="status-msg" role="status" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold opacity-0 transition-opacity text-center max-w-[92%] z-30 pointer-events-none shadow-lg"></div>
+        </div>
+
+        <p class="investigation-tool-label">실험 도구</p>
+        <div id="tools-dock" class="shrink-0 grid grid-cols-6 md:grid-cols-3 gap-1 sm:gap-2">
+          <button id="magnify-btn" class="tool-btn bg-amber-50 text-amber-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-amber-200 border-b-4 hover:bg-amber-100">
+            <img src="assets/interface/magnify.png" alt="" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">돋보기</span>
+          </button>
+          <button id="hardness-btn" class="tool-btn bg-sky-50 text-sky-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-sky-200 border-b-4 hover:bg-sky-100">
+            <img src="assets/interface/hardness.png" alt="모스 굳기" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">굳기</span>
+          </button>
+          <button id="magnet-btn" class="tool-btn bg-rose-50 text-rose-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-rose-200 border-b-4 hover:bg-rose-100">
+            <img src="assets/interface/magnet.png" alt="자석 테스트" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">자석</span>
+          </button>
+          <button id="acid-btn" class="tool-btn bg-emerald-50 text-emerald-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-emerald-200 border-b-4 hover:bg-emerald-100">
+            <img src="assets/interface/acid.png" alt="묽은 염산" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">염산</span>
+          </button>
+          <button id="hammer-btn" class="tool-btn bg-orange-50 text-orange-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-orange-200 border-b-4 hover:bg-orange-100">
+            <img src="assets/interface/hammer.png" alt="지질 망치" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">망치</span>
+          </button>
+          <button id="streak-btn" class="tool-btn bg-purple-50 text-purple-900 py-1.5 px-1 sm:p-2 rounded-xl font-bold flex flex-col items-center justify-center gap-0.5 border border-purple-200 border-b-4 hover:bg-purple-100">
+            <img src="assets/interface/streak.png" alt="조흔판" class="tool-asset-img" />
+            <span class="text-[10px] sm:text-xs leading-tight">조흔판</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 오른쪽(50%): 메뉴별 ON/OFF 토글 + 단서 요약 + 탐정 수첩 + 용의자 추리 보드 -->
+      <section id="lab-results" aria-label="실험 결과와 후보" class="flex-1 min-h-0 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
+
+        <div class="investigation-results-heading detective-only">
+          <h2 class="investigation-title">수사 기록</h2>
+          <button id="show-suspects-btn" type="button">후보 보기</button>
+        </div>
+        <section class="evidence-book">
+          <h3>
+            <span class="illustrated-heading"><img class="investigation-notebook-mark" src="assets/investigation/notebook.webp" alt="" width="40" height="40">모은 단서</span>
+            <small id="card-count">0 / 5</small>
+          </h3>
+          <div id="log-container"></div>
+          <p id="clue-synthesis" aria-live="polite"></p>
+        </section>
+        <section id="panel-clue" aria-label="실험 결과 요약">
+          <div><small>굳기 비교</small><strong id="hardness-range-label">실험 전</strong></div>
+          <div><small>자성</small><strong id="clue-magnet">실험 전</strong></div>
+          <div><small>염산</small><strong id="clue-acid">실험 전</strong></div>
+          <div><small>조흔판</small><strong id="clue-streak">실험 전</strong></div>
+        </section>
+        <section id="free-notes" class="free-only"></section>
+        <section class="hint-area detective-only">
+          <button id="hint-btn" class="learning-btn">힌트 보기</button>
+          <ol id="case-hints" aria-live="polite"></ol>
+        </section>
+        <section id="panel-suspect" class="detective-only" tabindex="-1">
+          <header>
+            <h3><span class="illustrated-heading"><img src="assets/interface/suspects.png" alt="" width="28" height="28">후보 표본</span></h3>
+            <button id="reset-elim-btn">소거 초기화</button>
+          </header>
+          <div id="suspect-grid"></div>
+        </section>
+        <!-- 하단 고정 정답 제출 바 -->
+        <div class="investigation-submit detective-only shrink-0 bg-white border border-teal-200 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 shadow-sm">
+          <div class="text-xs font-bold text-slate-600 truncate">
+            선택: <span id="selected-guess-label" class="text-teal-800 font-extrabold">후보를 클릭하세요</span>
+          </div>
+          <button id="submit-guess" class="shrink-0 px-4 sm:px-5 py-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-45 text-white rounded-xl font-extrabold text-xs sm:text-sm shadow transition">
+            정답 확인
+          </button>
+          <button id="next-btn" class="hidden shrink-0 px-4 sm:px-5 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 rounded-xl font-extrabold text-xs sm:text-sm shadow transition">
+            다음 미스터리
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 뷰 2: 모스 1~10 상대 굳기 비교실 ==================== -->
+    <section id="compare-view" class="hidden flex-1 min-h-0 overflow-y-auto thin-scroll p-3 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50 border border-sky-200 rounded-2xl p-3 sm:p-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚖️ 모스 굳기계(1~10) 상대 굳기 비교실</h2>
+          <p class="text-xs text-slate-600">모스 굳기는 긁힘에 견디는 순서예요. 이 화면에서 암석에 표시하는 숫자는 표본 한 곳을 긁었을 때의 모의값이에요. 실제 암석의 굳기는 긁는 자리와 알갱이에 따라 달라요.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <button data-preset="talc,gypsum" class="compare-preset bg-white border border-sky-200 hover:bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg transition">활석 vs 석고</button>
+          <button data-preset="calcite,quartz" class="compare-preset bg-white border border-sky-200 hover:bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg transition">방해석 vs 석영</button>
+          <button data-preset="gold,pyrite" class="compare-preset bg-white border border-sky-200 hover:bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg transition">금 vs 황철석</button>
+          <button data-preset="corundum,diamond" class="compare-preset bg-white border border-sky-200 hover:bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg transition">강옥 vs 금강석</button>
+        </div>
+      </div>
+
+      <!-- 2개 표본 대결 스테이지 -->
+      <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center bg-white border-2 border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+        <!-- 슬롯 A -->
+        <div class="md:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-sky-700">표본 A</span>
+            <span id="cmp-a-mohs" class="text-xs font-extrabold bg-sky-100 text-sky-900 px-2 py-0.5 rounded-full">모스 굳기 3</span>
+          </div>
+          <select id="cmp-select-a" class="w-full p-2 text-xs font-bold border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:ring-2 focus:ring-sky-400"></select>
+          <div id="cmp-card-a" class="relative h-32 sm:h-36 rounded-xl overflow-hidden bg-slate-900 border-2 border-slate-200 transition-transform duration-300">
+            <img id="cmp-img-a" alt="표본 A" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+            <div id="cmp-badge-a" class="absolute bottom-2 left-2 bg-black/70 text-white text-[11px] font-bold px-2 py-0.5 rounded-md"></div>
+          </div>
+        </div>
+
+        <!-- 중앙 대결 버튼 & 결과 -->
+        <div class="md:col-span-3 flex flex-col items-center justify-center gap-2.5 text-center">
+          <button id="run-compare-btn" class="w-full py-3 px-4 bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-extrabold text-sm rounded-2xl shadow-lg transition transform active:scale-95">
+            ⚡ 서로 긁어보기!
+          </button>
+          <div id="cmp-result-box" aria-live="polite" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-600 leading-relaxed min-h-[76px] flex flex-col items-center justify-center">
+            두 표본을 고른 뒤 <b>서로 긁어보기</b>를 눌러 보세요.
+          </div>
+        </div>
+
+        <!-- 슬롯 B -->
+        <div class="md:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-teal-700">표본 B</span>
+            <span id="cmp-b-mohs" class="text-xs font-extrabold bg-teal-100 text-teal-900 px-2 py-0.5 rounded-full">모스 굳기 7</span>
+          </div>
+          <select id="cmp-select-b" class="w-full p-2 text-xs font-bold border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:ring-2 focus:ring-teal-400"></select>
+          <div id="cmp-card-b" class="relative h-32 sm:h-36 rounded-xl overflow-hidden bg-slate-900 border-2 border-slate-200 transition-transform duration-300">
+            <img id="cmp-img-b" alt="표본 B" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+            <div id="cmp-badge-b" class="absolute bottom-2 left-2 bg-black/70 text-white text-[11px] font-bold px-2 py-0.5 rounded-md"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모스 굳기계 1~10 표준 광물 계단 차트 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-slate-800">📏 모스 굳기계 1~10 표준 광물 (클릭해 비교 슬롯에 넣기)</h3>
+          <div class="flex items-center gap-1.5 text-[11px] font-bold">
+            <span class="text-slate-500">클릭 시 넣을 슬롯:</span>
+            <button id="slot-target-a" class="px-2 py-0.5 rounded-md bg-sky-600 text-white">표본 A</button>
+            <button id="slot-target-b" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">표본 B</button>
+          </div>
+        </div>
+        <div id="mohs-ladder-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <!-- JS로 1 활석 ~ 10 금강석 렌더링 -->
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[11px] text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+          <span>💡 <b>일상 도구의 모의 굳기</b></span>
+          <span>손톱 <b>2.5</b> (석고와 방해석 사이)</span>
+          <span>구리 동전 <b>3.5</b> (방해석과 형석 사이)</span>
+          <span>철 칼날·유리판 <b>5.5</b> (인회석과 정장석 사이)</span>
+          <span>강철 못 <b>6.5</b> (정장석과 석영 사이)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 뷰 2: 지질 도감 ==================== -->
+    <section id="songs-view" class="hidden learning-view">
+      <h2>LG사이언스랜드 과학송</h2>
+      <label for="song-select">들을 노래</label>
+      <select id="song-select"></select>
+      <div class="songs-player">
+        <button id="song-play" class="learning-btn">영상 재생</button>
+        <iframe id="song-player" class="hidden" title="LG사이언스랜드 과학송" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p id="song-note"></p>
+      <a id="song-link" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>
+    </section>
+
+    <section id="guide-view" class="hidden guide-view">
+      <div id="guide-catalog" class="thin-scroll p-3 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">📚 지질 도감</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              수사에 성공한 표본은 자동으로 도감에 수집됩니다. <b id="guide-progress-text" class="text-teal-700"></b>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="study-mode-toggle" class="accent-teal-600 w-4 h-4" checked />
+              학습 모드 (미발견 표본도 모두 보기)
+            </label>
+            <button id="guide-free-btn" class="learning-btn">자유실험 열기</button>
+            <button id="back-to-lab-btn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              🔎 수사하러 가기
+            </button>
+          </div>
+        </div>
+
+        <!-- 분류 필터 -->
+        <div id="guide-filters" class="flex flex-wrap gap-2">
+          <button data-cat="all" class="guide-filter-btn bg-slate-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">전체</button>
+          <button data-cat="mohs" class="guide-filter-btn bg-sky-100 text-sky-900 hover:bg-sky-200 text-xs font-bold px-3.5 py-1.5 rounded-full">📏 모스 표준 10종</button>
+          <button data-cat="화성암" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-1.5 rounded-full">🌋 화성암 비교</button>
+          <button data-cat="퇴적암" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-1.5 rounded-full">🏜️ 퇴적암</button>
+          <button data-cat="변성암" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-1.5 rounded-full">⛰️ 변성암</button>
+          <button data-cat="광물" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-1.5 rounded-full">💎 광물</button>
+        </div>
+
+        <section id="igneous-comparison" class="igneous-comparison hidden" aria-labelledby="igneous-title">
+          <h3 id="igneous-title">화성암 6종 비교</h3>
+          <p id="igneous-instructions">먼저 바탕 알갱이의 크기로 줄을 비교하고, 같은 줄에서 전체 색을 살펴보세요.</p>
+          <table aria-labelledby="igneous-title" aria-describedby="igneous-instructions igneous-note">
+            <thead>
+              <tr>
+                <th scope="col">색 경향</th>
+                <th scope="col">밝은 편</th>
+                <th scope="col">중간</th>
+                <th scope="col">어두운 편</th>
+              </tr>
+            </thead>
+            <tbody id="igneous-rows"></tbody>
+          </table>
+          <p id="igneous-note">화산암에도 큰 결정이 드문드문 보일 수 있어요. 결정 사이의 바탕을 보세요. 색은 표본마다 다르므로 알갱이 크기와 광물도 함께 살펴요.</p>
+          <a href="https://www.nps.gov/subjects/geology/igneous.htm" target="_blank" rel="noopener noreferrer">분류 자료 · 미국 국립공원청</a>
+          <div id="volcanic-texture-comparison"></div>
+        </section>
+
+        <!-- 표본 카드 그리드 -->
+        <div id="guide-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+      <div id="guide-experiment" class="hidden">
+        <div class="guide-experiment-header">
+          <button id="guide-catalog-btn" class="learning-btn" type="button">← 도감 목록</button>
+          <h2>도감 · 자유실험</h2>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 모스 굳기 도구 선택 팝업 모달 ==================== -->
+  <div id="hardness-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div id="hardness-modal-box" class="bg-white rounded-3xl shadow-2xl border-4 border-sky-400 max-w-md w-full p-5 transform transition-all scale-95 opacity-0">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <img src="assets/interface/hardness.png" alt="모스 굳기" class="w-8 h-8 object-contain" />
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">모스 굳기 도구 선택</h3>
+            <p class="text-[11px] text-slate-500">비교할 도구를 고르세요. 버튼에 표시된 굳기는 화면에서 쓰는 값이에요. 실제 도구는 재료에 따라 굳기가 달라요.</p>
+          </div>
+        </div>
+        <button id="close-hardness-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm flex items-center justify-center transition">✕</button>
+      </div>
+      <!-- 탭 전환: 일상 도구 vs 모스 표준 광물 1~10 -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-3 text-xs font-extrabold">
+        <button id="htab-everyday" class="py-1.5 rounded-lg bg-sky-600 text-white shadow-sm transition">🔧 일상 도구 (6종)</button>
+        <button id="htab-mohs10" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">💎 모스 표준 광물 (1~10)</button>
+      </div>
+
+      <div id="hpanel-everyday" class="grid grid-cols-3 gap-2.5 text-xs font-bold">
+        <button data-hname="손톱" data-hval="2.5" data-hkey="nail" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/nail.png" alt="손톱" class="hard-asset-img" />
+          <span class="text-slate-800">손톱</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 2.5</span>
+        </button>
+        <button data-hname="구리 동전" data-hval="3.5" data-hkey="coin" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/coin.png" alt="구리 동전" class="hard-asset-img" />
+          <span class="text-slate-800">구리 동전</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 3.5</span>
+        </button>
+        <button data-hname="철 칼날" data-hval="5.5" data-hkey="knife" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/knife.png" alt="철 칼날" class="hard-asset-img" />
+          <span class="text-slate-800">철 칼날</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 5.5</span>
+        </button>
+        <button data-hname="유리판" data-hval="5.5" data-hkey="glass" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/glass.png" alt="유리판" class="hard-asset-img" />
+          <span class="text-slate-800">유리판</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 5.5</span>
+        </button>
+        <button data-hname="강철 못" data-hval="6.5" data-hkey="ironnail" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/ironnail.png" alt="강철 못" class="hard-asset-img" />
+          <span class="text-slate-800">강철 못</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 6.5</span>
+        </button>
+        <button data-hname="석영 조각" data-hval="7" data-hkey="quartz" class="hardness-opt bg-sky-50/60 border-2 border-sky-200 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 hover:bg-sky-100 hover:border-sky-400 hover:scale-[1.03] transition">
+          <img src="assets/tools/quartz.png" alt="석영 조각" class="hard-asset-img" />
+          <span class="text-slate-800">석영 조각</span>
+          <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded-full">굳기 7.0</span>
+        </button>
+      </div>
+
+      <div id="hpanel-mohs10" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-bold max-h-64 overflow-y-auto thin-scroll pr-0.5">
+        <!-- JS로 1 활석 ~ 10 금강석 버튼 생성 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 결과 / 표본 상세 모달 ==================== -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div id="modal-content" class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden transform transition-all scale-95 opacity-0">
+      <div id="modal-scroll">
+        <div id="modal-photo-wrap" class="relative h-48 bg-slate-900 hidden">
+          <img id="modal-photo" alt="표본 이미지" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+          <button id="modal-photo-pause" class="hidden" type="button">사진 순환 멈춤</button>
+          <span id="modal-photo-badge" class="absolute bottom-2.5 left-3 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <nav id="modal-photo-controls" class="hidden" aria-label="도감 표본 이동">
+          <button id="modal-photo-prev" type="button">
+            <span class="specimen-nav-arrow" aria-hidden="true">←</span>
+            <span class="specimen-nav-name"></span>
+          </button>
+          <p id="modal-photo-position" tabindex="-1" aria-live="polite"></p>
+          <button id="modal-photo-next" type="button">
+            <span class="specimen-nav-arrow" aria-hidden="true">→</span>
+            <span class="specimen-nav-name"></span>
+          </button>
+        </nav>
+        <div class="p-6 text-center">
+          <div id="modal-icon" class="text-5xl mb-2"></div>
+          <h3 id="modal-title" tabindex="-1" class="text-2xl font-extrabold text-slate-900 mb-1.5"></h3>
+          <div id="modal-desc" class="text-sm text-slate-600 mb-4 leading-relaxed"></div>
+          <div id="modal-extra-box" class="hidden bg-slate-50 border border-slate-200 p-3.5 rounded-2xl text-xs text-slate-700 mb-5 text-left space-y-1.5"></div>
+          <button id="modal-close-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-extrabold text-sm transition">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.mjs"></script>
+</body>
+</html>

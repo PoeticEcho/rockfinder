@@ -1,0 +1,19 @@
+# 소스 다운로드 ZIP·임시 파일 (scripts/package-source.py 산출물)
+*.zip
+*.TMP
+*~RF*.TMP
+
+# 업로드 번들
+_github_upload_bundle*/
+
+# 비밀 정보·서명 키
+.env
+.env.*
+*.jks
+*.keystore
+
+# OS/에디터·의존성
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/

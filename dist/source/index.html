@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="암석 탐험대의 전체 사이트 코드와 에셋, OG 이미지, README와 과학 검증 문서를 내려받을 수 있어요.">
+  <title>소스 및 에셋 다운로드 · 암석 탐험대</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <style>
+    :root { color-scheme: dark; color: #fff7e7; background: #0b201d; font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.55; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 66rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    a { color: inherit; }
+    .brand { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #f5d49a; font-weight: 800; text-underline-offset: .25em; }
+    h1 { margin: .8rem 0 .45rem; font-size: clamp(1.85rem, 5vw, 3.1rem); line-height: 1.1; letter-spacing: -.065em; }
+    p { margin: 0; }
+    .intro, .description { color: #d7e4dc; }
+    .files { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.65rem; }
+    .file { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; min-width: 0; padding: 1rem; border: 1px solid #f5d49a59; border-radius: 1rem; background: #15312a; }
+    .bundle { margin-top: 1.65rem; border-color: #ffd37eaa; }
+    .bundle .download { margin-top: .15rem; }
+    .preview { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: contain; border-radius: .65rem; }
+    h2 { margin: 0 0 .35rem; font-size: 1.3rem; line-height: 1.22; }
+    .download { display: inline-flex; width: fit-content; align-items: center; justify-content: center; min-height: 46px; padding: .55rem .85rem; border-radius: .6rem; background: #ffd37e; color: #132820; text-decoration: none; font-weight: 850; }
+    .download:hover { background: #ffe6b0; }
+    a:focus-visible { outline: 3px solid #fff4d3; outline-offset: 4px; border-radius: .25rem; }
+    @media (max-width: 620px) { .files { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="../"><span aria-hidden="true">✦</span> 암석 탐험대</a>
+    <h1>소스 및 에셋 다운로드</h1>
+    <p class="intro">암석 탐험대를 다시 실행하거나 GitHub Pages에 올릴 수 있도록 최신 코드와 에셋을 묶었습니다.</p>
+    <section class="file bundle" aria-labelledby="bundle-title">
+      <div>
+        <h2 id="bundle-title">전체 소스 ZIP</h2>
+        <p class="description">도감 30종과 현무암·흑요석 비교 관찰을 반영했습니다. 전체 코드와 표본 이미지, 쓰임새 카드, README, 과학 검증 문서와 표본 추가 도구를 담았습니다.</p>
+      </div>
+      <!-- source-zip-links -->
+      <a class="download" href="https://findrock.zap15.chatgpt.site/source/rock-explorers-source.zip?v=e7ebbe74eb" download="rock-explorers-source.zip">rock-explorers-source.zip 다운로드</a>
+      <a class="download" href="https://findrock.zap15.chatgpt.site/source/rock-explorers-source-2.zip?v=e7ebbe74eb" download="rock-explorers-source-2.zip">rock-explorers-source-2.zip 다운로드</a>
+      <p class="description">ZIP을 모두 내려받아 같은 폴더에 풀어 주세요.</p>
+      <!-- /source-zip-links -->
+    </section>
+    <div class="files">
+      <section class="file" aria-labelledby="og-title">
+        <img class="preview" src="./og.png" onerror="this.onerror=null;this.src='../og.png'" alt="어두운 동굴에서 빛나는 결정과 암석 탐험대 제목" width="1200" height="630">
+        <div>
+          <h2 id="og-title">공유 이미지 (OG)</h2>
+          <p class="description">GitHub 소셜 미리보기용 PNG · 1200 × 630</p>
+        </div>
+        <a class="download" href="https://findrock.zap15.chatgpt.site/source/og.png" download="og.png">og.png 다운로드</a>
+      </section>
+      <section class="file" aria-labelledby="readme-title">
+        <div>
+          <h2 id="readme-title">프로젝트 README</h2>
+          <p class="description">게임 소개와 GitHub Pages 게시 방법, 공유 이미지 설정, 수업 활용 안내를 담았습니다.</p>
+        </div>
+        <a class="download" href="./README.md" download="README.md">README.md 다운로드</a>
+      </section>
+      <section class="file" aria-labelledby="audit-title">
+        <div>
+          <h2 id="audit-title">25종 과학 검증 문서</h2>
+          <p class="description">암석·광물 25종의 설명과 실험 판정, 쓰임새 카드 75개를 검토한 기록입니다. 국내 교육과정과 보충 자료의 출처를 담았습니다.</p>
+        </div>
+        <a class="download" href="./rock-explorers-science-audit.md" download="rock-explorers-science-audit.md">검증 문서 다운로드</a>
+      </section>
+      <section class="file" aria-labelledby="specimen-kit-title">
+        <div>
+          <h2 id="specimen-kit-title">새 표본 추가 작업지시서</h2>
+          <p class="description">표본 사진 3장, 망치 실험 뒤 이미지 3장, 쓰임새 삽화 3장과 과학 정보를 한 폴더에 준비해 도감 마지막에 붙이는 방법입니다.</p>
+        </div>
+        <a class="download" href="./specimen-kit/specimen-addition-guide.md" download="specimen-addition-guide.md">작업지시서 다운로드</a>
+        <a href="./specimen-kit/malachite.example.json" download="malachite.example.json">공작석 JSON 예시 다운로드</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

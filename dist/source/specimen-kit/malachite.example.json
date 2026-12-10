@@ -1,0 +1,61 @@
+{
+  "id": "malachite",
+  "name": "공작석 (말라카이트)",
+  "en": "Malachite",
+  "category": "광물",
+  "subcat": "탄산염 광물",
+  "overview": "공작석은 구리가 들어 있는 초록색 광물이에요. 구리를 품은 암석이 지표 가까이에서 변하면서 생길 수 있어요. 밝고 짙은 초록색 띠가 겹겹이 보이는 표본도 있어요.",
+  "compare": "푸른빛이 주로 보이는 남동석과 함께 발견되기도 해요. 공작석 표본에서는 초록빛의 띠와 조흔판에 남는 연녹색 가루를 함께 살펴보세요.",
+  "observation": {
+    "trait": "밝은 초록색과 짙은 초록색 띠",
+    "explanation": "일부 공작석은 알갱이가 모여 둥글게 자라요. 잘라 보거나 깨진 단면에서는 밝고 어두운 띠가 보일 수 있어요.",
+    "question": "겉면의 짙은 초록색과 조흔판에 묻은 가루색을 비교하면 어떤 차이가 보이나요?"
+  },
+  "experiments": {
+    "hardness": 4,
+    "hardnessRange": [3.5, 4],
+    "magnetic": false,
+    "acid": true,
+    "hammer_type": "fracture",
+    "hammerDetail": "이 덩어리 표본은 울퉁불퉁하게 깨져요. 새로 드러난 면의 초록색 띠나 섬유처럼 가는 결을 살펴보세요.",
+    "streakPlate": "powder",
+    "streakPowder": {
+      "label": "연녹색 가루",
+      "detail": "조흔판에 밝고 옅은 초록색 가루가 묻었어요.",
+      "color": "#9FC47F"
+    }
+  },
+  "brokenPhotos": true,
+  "uses": [
+    {
+      "title": "구리를 얻는 원료",
+      "caption": "공작석에는 구리 성분이 들어 있어요. 예전부터 구리를 얻는 광석으로 쓰였어요.",
+      "alt": "초록색 공작석 표본과 주황빛 구리 조각을 나란히 보여 주는 그림"
+    },
+    {
+      "title": "띠무늬 장식품",
+      "caption": "밝고 짙은 초록색 띠를 살려 다듬으면 펜던트나 장식 상자를 꾸밀 수 있어요.",
+      "alt": "공작석의 초록색 띠무늬가 드러난 작은 장식 상자 그림"
+    },
+    {
+      "title": "옛날의 초록색 안료",
+      "caption": "곱게 갈았을 때 초록색 가루가 생겨, 옛날 그림의 초록색을 내는 재료로 쓰였어요.",
+      "alt": "공작석 표본과 옛 그림의 초록색 부분을 비교한 그림"
+    }
+  ],
+  "imageCredit": "예시 값입니다. 등록 전에 확정한 직접 제작·생성 기록 또는 이용 허락과 원본 출처를 적으세요.",
+  "sources": [
+    {
+      "title": "Handbook of Mineralogy · Malachite 물성",
+      "url": "https://www.handbookofmineralogy.org/pdfs/malachite.pdf"
+    },
+    {
+      "title": "Key to Minerals · 공작석의 자석 및 산 반응",
+      "url": "https://keys.lucidcentral.org/keys/v4/key-to-minerals/key/key_to_minerals/Media/Html/minerals/carbonat/malachit.htm"
+    },
+    {
+      "title": "Smithsonian Libraries · 구리 광석, 장식, 안료 사례",
+      "url": "https://repository.si.edu/server/api/core/bitstreams/a7fb304a-76ac-4665-b700-bb40218aa83e/content#page=53"
+    }
+  ]
+}

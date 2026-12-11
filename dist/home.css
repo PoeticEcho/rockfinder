@@ -115,6 +115,7 @@ body:has(#start-screen:not(.hidden)) { width: 100%; padding: 0; }
 .expedition-mode small { font-size: .875rem; font-weight: 650; line-height: 1.28; }
 
 .expedition-activities-grid { display: grid; gap: .6rem; }
+@media (min-width: 510px) { .expedition-activities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .expedition-activity {
   display: flex;
   align-items: center;
@@ -130,16 +131,14 @@ body:has(#start-screen:not(.hidden)) { width: 100%; padding: 0; }
 .expedition-activity:hover { background: #31574b; }
 .expedition-activity strong { font-weight: 850; }
 .expedition-activity-icon {
-  display: grid;
-  place-items: center;
   flex: none;
-  width: 2.45rem;
-  height: 2.45rem;
-  border: 1px solid #f8e6b855;
-  border-radius: .55rem;
-  background: #102c26;
-  font-size: 1.25rem;
-  line-height: 1;
+  width: clamp(2.5rem, 7vw, 3.05rem);
+  height: clamp(2.5rem, 7vw, 3.05rem);
+  object-fit: contain;
+  border-radius: .65rem;
+  background: radial-gradient(#406358, #15332b 75%);
+  box-shadow: inset 0 0 0 1px #e3c88c43;
+  padding: .23rem;
 }
 
 @media (orientation: portrait) {

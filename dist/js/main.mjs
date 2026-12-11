@@ -13,6 +13,8 @@ import { useTool, runHardnessTest } from './experiments.mjs';
 import { stopSong } from './science-songs.mjs';
 import { clearExperimentEffects } from './experiment-effects.mjs';
 import { setupSpeedQuiz } from './speed-quiz.mjs';
+import { setupMiniLab } from './mini-lab.mjs';
+import { setupCalciteDemo } from './optics.mjs';
 function showAppFromHome() {
   $('#start-screen').classList.add('hidden');
   $('#app-screen').classList.remove('hidden');
@@ -95,6 +97,15 @@ function init() {
   initMohs10ModalButtons();
   setupExpeditionHome();
   setupSpeedQuiz();
+  setupCalciteDemo();
+  setupMiniLab(() => {
+    $('#mini-lab').close();
+    $('#expedition-activities').close();
+    showAppFromHome();
+    if (state.mode === 'free') switchTab('free');
+    startFreeLab('calcite');
+    $('#free-notes [data-calcite-toggle]').focus();
+  });
 
   $('#tab-compare').addEventListener('click', () => switchTab('compare'));
   $('#cmp-select-a').addEventListener('change', updateComparePreview);
@@ -234,7 +245,8 @@ function init() {
     if (event.key === 'Escape') {
       closeModal();
     } else if (event.key === 'Tab' && $('#modal-content').classList.contains('specimen-dialog')) {
-      const controls = [...$$('#modal-content button')].filter(button => !button.disabled && button.getClientRects().length);
+      const controls = [...$$('#modal-content button, #modal-content select, #modal-content summary, #modal-content a[href]')]
+        .filter(control => !control.disabled && control.getClientRects().length);
       const first = controls[0];
       const last = controls.at(-1);
       if (event.shiftKey && (document.activeElement === first || document.activeElement === $('#modal-photo-position'))) {

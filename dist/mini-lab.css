@@ -1,0 +1,361 @@
+#mini-lab {
+  --lab-pad: clamp(.85rem, 3vw, 1.55rem);
+  box-sizing: border-box;
+  width: min(58rem, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: var(--lab-pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid #b59d65;
+  border-radius: 1.2rem;
+  background: #fbf8ee;
+  color: #163630;
+  box-shadow: 0 1.3rem 4rem #061a15a6;
+}
+#mini-lab::backdrop { background: #061814dc; }
+.mini-lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin: calc(-1 * var(--lab-pad)) calc(-1 * var(--lab-pad)) .95rem;
+  padding: .45rem var(--lab-pad);
+  border-bottom: 1px solid #a99161;
+  background: linear-gradient(105deg, #193d34, #0c2824 75%);
+  color: #fff0c8;
+}
+.mini-lab-heading { display: flex; align-items: center; gap: clamp(.32rem, 2vw, .8rem); }
+.mini-lab-heading img { width: clamp(2.9rem, 8vw, 4.35rem); height: auto; aspect-ratio: 1; object-fit: contain; }
+.mini-lab-header h2 { font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 900; line-height: 1.2; }
+#mini-lab-body { display: grid; gap: .85rem; line-height: 1.5; }
+#mini-lab-body [hidden] { display: none; }
+#mini-lab button {
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid #9bb6ac;
+  border-radius: .55rem;
+  background: #fff;
+  color: #173f34;
+  font-weight: 800;
+}
+#mini-lab button:disabled { opacity: .58; cursor: default; }
+#mini-lab .mini-specimen[data-outcome]:disabled { opacity: 1; }
+#mini-lab .mini-specimen[data-water-active] { border-color: #147f77; box-shadow: 0 0 0 2px #147f775c; }
+#mini-lab button:hover:not(:disabled), #mini-lab button[aria-pressed="true"] { background: #dff2e7; border-color: #438674; }
+#mini-lab button:is([data-test-water], [data-toggle-light], [data-led-control]) { background: #234b3e; border-color: #234b3e; color: #fff2cf; }
+#mini-lab button:is([data-test-water], [data-toggle-light], [data-led-control]):hover:enabled { background: #326354; border-color: #326354; }
+#mini-lab :focus-visible { outline: 3px solid #0a6155; outline-offset: 2px; }
+#mini-lab .mini-lab-close { min-width: 44px; font-size: 1.3rem; background: #284d42; border-color: #c1ad79; color: #fff6df; }
+#mini-lab .mini-lab-close:hover { background: #3b6254; }
+#mini-lab .mini-lab-close:focus-visible { outline-color: #ffe1a0; }
+.mini-lab-grid { display: grid; gap: .65rem; }
+.water-grid, .led-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.optics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mini-specimen {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: .55rem;
+  border: 1px solid #cadcd5;
+  border-radius: .75rem;
+  background: #fff;
+  text-align: center;
+}
+.mini-specimen h3, .mini-specimen strong { font-size: 1rem; font-weight: 850; }
+.mini-specimen img { display: block; width: 100%; height: clamp(4rem, 13vw, 8rem); object-fit: contain; border-radius: .35rem; }
+.mini-lab-outcome, .mini-specimen [data-led-result], .mini-specimen [data-water-outcome] { font-size: .875rem; }
+.mini-lab-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.mini-lab-status { min-height: 1.5em; padding: .55rem .65rem; border-radius: .5rem; background: #e5f2eb; font-weight: 750; }
+.mini-lab-status:empty { display: none; }
+.mini-lab-extra { padding: .65rem; border-radius: .55rem; border: 1px solid #cbdfd6; background: #fff; }
+.mini-lab-extra summary { min-height: 34px; font-weight: 800; cursor: pointer; }
+.mini-lab-extra p { margin-bottom: .45rem; }
+
+.water-tank {
+  position: relative;
+  display: block;
+  height: clamp(7rem, 20vw, 12.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #839e96;
+  border-radius: .5rem;
+  background: linear-gradient(155deg, #f1f6ea, #c6dfd8 72%, #a5c9c6);
+}
+.water-tank::after { position: absolute; inset: 0; z-index: 4; content: ''; pointer-events: none; background: url('assets/mini-lab/tank-frame.webp') center / 100% 100% no-repeat; }
+.water-tank img { position: absolute; top: 1%; left: 8%; width: 84%; height: 30%; }
+.water-surface {
+  --calm: polygon(0 11%, 12% 10%, 25% 10%, 38% 11%, 50% 12%, 62% 11%, 75% 10%, 88% 10%, 100% 11%, 100% 100%, 0 100%);
+  position: absolute;
+  z-index: 1;
+  inset: 27% 3% 0;
+  clip-path: var(--calm);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 38% 5%, #e9fffb8f, transparent 51%), linear-gradient(180deg, #bfece7ba 15%, #6ababc96 55%, #337f9bc4);
+}
+[data-outcome] .water-surface { animation: water-wave 1.28s .18s ease-in-out both; }
+[data-outcome="float"] .water-tank img { top: 20%; animation: water-float 1.34s both; }
+[data-outcome="sink"] .water-tank img { top: 65%; animation: water-sink 1.09s both; }
+[data-outcome="float"] [data-water-outcome] { color: #126050; font-weight: 850; }
+.water-splash, .water-bubbles, .water-settle { position: absolute; z-index: 3; left: 50%; pointer-events: none; }
+.water-splash, .water-settle { top: 36%; }
+.water-splash i, .water-bubbles i { position: absolute; opacity: 0; border-radius: 50%; }
+.water-splash i { width: .4rem; height: .5rem; background: #d8fdff; box-shadow: 0 0 0 1px #59a6b5; }
+.water-bubbles { top: 73%; }
+.water-bubbles i { left: var(--bubble-left); width: var(--bubble-size); height: var(--bubble-size); border: 1px solid #d6fbfb; background: #c0ebef4b; }
+.water-settle { width: 92%; height: 14%; transform: translate(-50%, -50%); }
+.water-settle::before, .water-settle::after { position: absolute; inset: 0; content: ''; border-radius: 50%; border: 2px solid #ecfff7cf; box-shadow: 0 2px 0 #367f956b; opacity: 0; }
+[data-outcome] .water-splash i { animation: lab-spray .49s .18s ease-out both; }
+[data-outcome] .water-settle::before { animation: lab-ripple .74s .18s ease-out both; }
+[data-outcome] .water-settle::after { animation: lab-ripple .83s .32s ease-out both; }
+[data-outcome="sink"] .water-bubbles i { animation: lab-bubble .74s calc(var(--bubble-delay) + .35s) both ease-out; }
+@keyframes water-wave {
+  0%, 100% { clip-path: var(--calm); }
+  15% { clip-path: polygon(0 11%, 12% 10%, 25% 7%, 38% 5%, 50% 21%, 62% 5%, 75% 7%, 88% 10%, 100% 11%, 100% 100%, 0 100%); }
+  43% { clip-path: polygon(0 10%, 12% 7%, 25% 5%, 38% 14%, 50% 9%, 62% 14%, 75% 5%, 88% 7%, 100% 10%, 100% 100%, 0 100%); }
+  69% { clip-path: polygon(0 8%, 12% 11%, 25% 13%, 38% 11%, 50% 13%, 62% 11%, 75% 13%, 88% 11%, 100% 8%, 100% 100%, 0 100%); }
+}
+@keyframes water-float {
+  0% { top: 1%; }
+  14% { top: 10%; transform: rotate(2deg); }
+  29% { top: 29%; transform: rotate(-7deg); }
+  51% { top: 16%; transform: rotate(5deg); }
+  68% { top: 23%; transform: rotate(-3deg); }
+  85% { top: 19%; transform: rotate(1deg); }
+  100% { top: 20%; transform: rotate(0); }
+}
+@keyframes water-sink { 0% { top: 1%; } 17% { top: 10%; } 52% { top: 46%; transform: rotate(-9deg); } 95% { top: 65%; transform: rotate(-15deg); } 100% { top: 65%; transform: rotate(-12deg); } }
+@keyframes lab-spray { 0% { opacity: .25; transform: translate(0, 0) scale(.55); } 35% { opacity: 1; transform: translate(calc(var(--spray) * .5), var(--rise)) scale(.9); } 100% { opacity: 0; transform: translate(var(--spray), 6px) scale(.5); } }
+@keyframes lab-ripple { 0% { opacity: .9; transform: scale(.13, .3); } 100% { opacity: 0; transform: scale(1, .76); } }
+@keyframes lab-bubble { 0% { opacity: 0; transform: translateY(0) scale(.6); } 22% { opacity: .95; } 80% { opacity: .8; } 100% { opacity: 0; transform: translateY(-42px) scale(1.2); } }
+
+.optics-controls {
+  justify-self: start;
+  padding: .2rem .55rem .2rem .3rem;
+  border: 1px solid #cad8c9;
+  border-radius: .65rem;
+  background: #eaf0e4;
+}
+.optics-controls img { width: 3.5rem; height: 2.65rem; object-fit: contain; filter: brightness(.84); }
+.optics-controls:has([aria-pressed="true"]) img { filter: drop-shadow(3px 3px 4px #e1a755a8); }
+.optics-grid .mini-specimen img { height: clamp(3.3rem, 11vw, 6.1rem); }
+.optics-card-actions { display: grid; gap: .35rem; }
+
+.light-viewer {
+  --viewer-height: clamp(8.5rem, 14vw, 11rem);
+  --calcite-angle: 0deg;
+  --calcite-width: min(89cqi, calc(var(--viewer-height) - .8rem), 14rem);
+  --paper-color: #e4d8ae;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: var(--viewer-height);
+  margin-block: .3rem;
+  overflow: hidden;
+  border: 1px solid #a8b8a7;
+  border-radius: .55rem;
+  background: #23413a;
+  color: #28251f;
+  font-size: clamp(.9rem, 1.32vw, 1.05rem);
+  font-weight: 850;
+}
+.light-viewer::before { position: absolute; inset: 0; z-index: -2; content: ''; pointer-events: none; background: url('assets/mini-lab/light-table.webp') center / 100% 100% no-repeat; filter: brightness(.71) saturate(.68); }
+.light-viewer.is-lit::before, .calcite-optics .light-viewer::before { filter: none; }
+.light-viewer-paper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74%;
+  height: 70%;
+  overflow: hidden;
+  border-radius: .2rem;
+  background: var(--paper-color);
+  box-shadow: 0 2px 7px #3e2d2470;
+}
+.light-viewer.is-lit, .calcite-optics .light-viewer { --paper-color: #fff9e5; }
+.optical-print { position: absolute; inset: 0; display: grid; place-items: center; }
+.optical-target { line-height: 1; letter-spacing: .05em; white-space: nowrap; }
+.optical-target > span { display: none; }
+[data-target="글자"] .target-word, [data-target="점"] .target-dot, [data-target="격자"] .target-grid { display: inline; }
+[data-target="글자"] .optical-target { translate: 0 -.8em; }
+.optical-rule { display: none; position: absolute; inset: calc(50% + .68em) 0 auto; height: 2px; background: currentColor; }
+[data-target="글자"] .optical-rule { display: block; }
+.optical-crystal {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 2px #54452149);
+}
+.optics-grid .light-viewer > img, .light-viewer > img {
+  width: min(76%, 14rem);
+  height: auto;
+  max-height: 94%;
+  border-radius: 0;
+  object-fit: contain;
+}
+.light-viewer[data-light-viewer="calcite"] > img {
+  width: var(--calcite-width);
+  visibility: hidden;
+  opacity: .7;
+}
+.light-viewer.has-sample .optical-crystal { visibility: visible; }
+.optical-calcite-ink {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--calcite-width);
+  aspect-ratio: 1;
+  visibility: hidden;
+  translate: -50% -50%;
+}
+/* The opening follows the inset face of the rotating crystal artwork. */
+.optical-aperture {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(27% 29%, 94% 29%, 73% 70%, 8% 70%);
+  background: var(--paper-color);
+}
+.optical-calcite-ink, .light-viewer[data-light-viewer="calcite"] > img {
+  transform: rotate(var(--calcite-angle));
+  transition: transform .35s ease-in-out;
+}
+.optical-ray {
+  inset: -35%;
+  opacity: .48;
+  filter: blur(.22px);
+  transform: rotate(calc(-1 * var(--calcite-angle)));
+  transition: transform .35s ease-in-out;
+}
+.optical-extraordinary {
+  opacity: .45;
+  transform: translateY(calc(var(--calcite-width) * var(--calcite-separation))) rotate(calc(-1 * var(--calcite-angle)));
+}
+:is(.light-viewer.is-lit, .calcite-optics .light-viewer).has-sample .optical-calcite-ink { visibility: visible; }
+[data-polarizer="first"] .optical-extraordinary, [data-polarizer="second"] .optical-ordinary { visibility: hidden; }
+[data-light-viewer="quartz"] .optical-crystal { opacity: .52; }
+[data-light-viewer="muscovite"] .light-viewer-first { filter: blur(1px); opacity: .58; }
+.light-viewer[data-light-viewer="muscovite"] > img {
+  /* Match the visible edges despite the different transparent margins. */
+  width: calc(min(52%, 9.5rem, var(--viewer-height) * .8) / var(--mica-photo-fill));
+}
+.optical-mica-stack { --mica-photo-fill: .684; transform: translateY(-6%); opacity: .8; }
+.optical-mica-sheet { --mica-photo-fill: .984; }
+.light-viewer .optical-mica-sheet, .is-split .optical-mica-stack { visibility: hidden; }
+.is-split .light-viewer .optical-mica-sheet { visibility: visible; opacity: .55; }
+.is-split [data-light-viewer="muscovite"] .light-viewer-first { filter: none; opacity: 1; }
+.calcite-optics .light-viewer { --viewer-height: clamp(10rem, 23vw, 14rem); }
+.calcite-optics [data-calcite-status] { margin-top: .5rem; font-weight: 750; }
+.optical-explanation { border-top: 1px solid #cad8c9; padding-top: .5rem; }
+.optical-explanation summary { font-weight: 800; cursor: pointer; }
+.optical-explanation p { margin-top: .4rem; }
+.optical-filter { display: flex; width: fit-content; align-items: center; flex-wrap: wrap; gap: .4rem; font-weight: 800; }
+.optical-filter select { min-height: 44px; padding: .35rem .5rem; border: 1px solid #9bb6ac; border-radius: .5rem; background: #fff; color: #173f34; }
+.optical-filter select:disabled { opacity: .6; }
+
+.led-stage {
+  --board-edge: clamp(.45rem, 3vw, 1.6rem);
+  --circuit-line: #9bad97;
+  --device-size: clamp(2.65rem, 10vw, 5.4rem);
+  --terminal-height: clamp(4.35rem, 13vw, 7.25rem);
+  --wire-height: calc(var(--terminal-height) * .62);
+  --return-edge: calc(10% + var(--board-edge) * .8);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  align-items: start;
+  padding: .65rem var(--board-edge) 1.4rem;
+  border: 1px solid #a7915e;
+  border-radius: .85rem;
+  background: radial-gradient(ellipse at center top, #365d4e, #152f29 80%);
+  color: #f4f5df;
+}
+.led-stage[data-level="dim"] { --circuit-line: #b8ad71; }
+.led-stage[data-level="on"] { --circuit-line: #edbe66; }
+.led-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 89% 44%, #ffc8649e 0, #eda64558 19%, #dd8d2524 35%, transparent 55%);
+  content: '';
+  opacity: 0;
+  transition: opacity .24s ease-out;
+  pointer-events: none;
+}
+.led-stage[data-level="dim"]::before { opacity: .38; }
+.led-stage[data-level="on"]::before { opacity: 1; }
+.led-wire-return { position: absolute; z-index: -1; inset: calc(.65rem + var(--wire-height)) var(--return-edge) .47rem; border: .18rem solid var(--circuit-line); border-top: 0; border-radius: 0 0 .65rem .65rem; }
+.led-component { display: grid; grid-template-rows: var(--terminal-height) auto; gap: .3rem; justify-items: center; min-width: 0; text-align: center; font-size: .875rem; font-weight: 800; }
+.led-component > img, .led-indicator-image {
+  display: block;
+  width: min(100%, var(--device-size));
+  height: var(--device-size);
+  margin-top: max(0px, calc(var(--wire-height) - var(--device-size) * .57));
+  object-fit: contain;
+}
+.led-component > span { align-self: start; border-radius: 999px; padding: .12rem .35rem; background: #142d26; line-height: 1.3; }
+.led-terminals {
+  --sample-half-width: min(26%, var(--terminal-height) * .62);
+  --clip-width: min(35%, var(--terminal-height) * 1.03);
+  --left-jaw: calc(50% + var(--sample-half-width) * var(--left-contact, -1.12));
+  --right-jaw: calc(50% + var(--sample-half-width) * var(--right-contact, 1.12));
+  position: relative;
+  width: 100%;
+  height: var(--terminal-height);
+}
+.led-terminals::before, .led-terminals::after {
+  position: absolute;
+  z-index: -1;
+  top: var(--wire-height);
+  height: .18rem;
+  content: '';
+  background: var(--circuit-line);
+  transform: translateY(-50%);
+  transition: left .2s ease-out, right .2s ease-out;
+}
+/* The center column is three times wider than each outer column. */
+.led-terminals::before { left: -16.667%; right: calc(100% - var(--left-jaw) + var(--clip-width) * .53); }
+.led-terminals::after { left: calc(var(--right-jaw) + var(--clip-width) * .53); right: -16.667%; }
+.led-terminals img { position: absolute; top: var(--wire-height); object-fit: contain; }
+.led-terminals [data-led-preview] {
+  left: 50%;
+  width: calc(2 * var(--sample-half-width));
+  height: auto;
+  aspect-ratio: 320 / 246;
+  transform: translate(-50%, -62%);
+  filter: drop-shadow(0 2px 4px #0c201d9c);
+}
+.led-stage[data-sample="copper"] [data-led-preview] { transform: translate(-50%, -50%) rotate(26deg); }
+.led-contact { width: var(--clip-width); height: auto; aspect-ratio: 288 / 164; z-index: 1; transition: left .2s ease-out; }
+.led-contact-left { left: var(--left-jaw); transform: translate(-85%, -74%); }
+.led-contact-right { left: var(--right-jaw); transform: translate(-15%, -74%); }
+.led-indicator-image { position: relative; }
+.led-indicator-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.led-glow { opacity: 0; }
+.led-stage[data-level="dim"] .led-glow { opacity: .5; }
+.led-stage[data-level="on"] .led-dim { opacity: 0; }
+.led-stage[data-level="on"] .led-glow { opacity: 1; filter: drop-shadow(0 0 .8rem #ffcc67d4) drop-shadow(0 0 .25rem #fff0a8e6); }
+.mini-lab-note { font-size: .875rem; color: #3f6057; }
+
+@media (max-width: 580px) {
+  .water-grid, .led-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .optics-grid { gap: .35rem; }
+  .optics-grid .mini-specimen { padding: .3rem; }
+  .optics-grid .mini-specimen h3 { font-size: .9rem; }
+  #mini-lab .optics-grid button { padding-inline: .2rem; font-size: .875rem; }
+  .led-component > span { padding-inline: .25rem; }
+}
+@media (max-width: 520px) {
+  .optics-grid { grid-template-columns: 1fr; }
+  .optics-grid .mini-specimen { grid-template-columns: 4.75rem minmax(0, 1fr); align-items: center; padding: .55rem; }
+  .optics-grid .mini-specimen > h3 { justify-self: start; font-size: 1rem; }
+  .optics-grid .mini-specimen > :is(.light-viewer, .mini-lab-outcome, .optics-card-actions, button) { grid-column: 1 / -1; }
+  .optics-card-actions { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-tank img, .water-surface, .water-splash i, .water-bubbles i, .water-settle::before, .water-settle::after { animation: none !important; }
+  .led-contact, .led-stage::before, .led-terminals::before, .led-terminals::after, .light-viewer .optical-crystal, .optical-calcite-ink, .optical-ray { transition: none; }
+}

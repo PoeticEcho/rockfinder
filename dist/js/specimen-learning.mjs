@@ -2,6 +2,7 @@ import { addedCatalog } from './added-catalog.mjs';
 import { useCards } from './use-card-data.mjs';
 import { acidObservation, hardnessLabel, magnetObservation, streakPlateResult } from './specimen-properties.mjs';
 import { brokenImage, specimenImage } from './assets.mjs';
+import { calciteDemoHtml } from './optics.mjs';
 
 export const specimenLearning = {
   "granite": {
@@ -153,6 +154,7 @@ export function specimenLearningHtml(specimen) {
       <p>${overview}</p>
     </section>
     ${['basalt', 'obsidian'].includes(specimen.id) ? volcanicTextureComparisonHtml() : ''}
+    ${specimen.id === 'calcite' ? calciteDemoHtml() : ''}
     <section>
       <h4>비교 관찰</h4>
       <p>${compare}</p>

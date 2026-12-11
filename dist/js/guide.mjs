@@ -12,18 +12,9 @@ import { renderSongs, stopSong } from './science-songs.mjs';
 import { renderCompareLab } from './mohs.mjs';
 function fieldNotesFor(mineral) {
   const [trait, explanation, question] = FIELD_NOTES[mineral.id];
-  const demo = mineral.id === 'calcite' ? `
-    <details class="calcite-demo">
-      <summary>결정을 글자 위에 올려 보기</summary>
-      <div class="calcite-model" aria-label="암석이라는 글자가 서로 어긋나 두 번 보이는 복굴절 모식도">
-        <span>암석</span><span aria-hidden="true">암석</span>
-      </div>
-      <p>복굴절을 설명하는 그림이에요. 실제 표본에서는 결정의 방향과 두께에 따라 글자가 다르게 보일 수 있어요.</p>
-    </details>` : '';
   return `<div class="field-notes">
     <div><b>찾아볼 특징 · ${trait}</b><br>${explanation}</div>
     <div><b>탐정의 질문</b><br>${question}</div>
-    ${demo}
   </div>`;
 }
 

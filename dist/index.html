@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="investigation.css">
   <link rel="stylesheet" href="speed-quiz.css">
+  <link rel="stylesheet" href="mini-lab.css">
 
 </head>
 <body class="h-[100dvh] w-screen overflow-hidden flex flex-col items-center justify-center p-1 sm:p-2.5">
@@ -58,7 +59,7 @@
               <img src="assets/interface/clues.png" alt="" width="32" height="32"><strong>도감</strong>
             </button>
             <button type="button" id="expedition-lab" class="expedition-choice" aria-haspopup="dialog" aria-controls="expedition-activities">
-              <img src="assets/interface/acid.png" alt="" width="32" height="32"><strong>실험실</strong>
+              <img src="assets/mini-lab/icon-optics.webp" alt="" width="32" height="32"><strong>실험실</strong>
             </button>
           </nav>
         </div>
@@ -101,20 +102,43 @@
       </div>
       <div class="expedition-activities-grid">
         <button type="button" id="start-speed-quiz" class="expedition-activity" data-open-speed-quiz aria-haspopup="dialog" aria-controls="speed-quiz">
-          <span class="expedition-activity-icon" aria-hidden="true">❔</span>
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-speed.webp" alt="" width="64" height="64">
           <strong>스피드 퀴즈</strong>
         </button>
         <button type="button" class="expedition-activity" data-start-view="compare">
-          <span class="expedition-activity-icon" aria-hidden="true">🧪</span>
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-hardness.webp" alt="" width="64" height="64">
           <strong>모스 굳기 비교실</strong>
         </button>
         <button type="button" class="expedition-activity" data-start-view="songs">
-          <span class="expedition-activity-icon" aria-hidden="true">🎵</span>
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-songs.webp" alt="" width="64" height="64">
           <strong>과학송</strong>
+        </button>
+        <button type="button" class="expedition-activity" data-mini-lab="water" aria-haspopup="dialog" aria-controls="mini-lab">
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-water.webp" alt="" width="64" height="64">
+          <strong>물에 뜰까?</strong>
+        </button>
+        <button type="button" class="expedition-activity" data-mini-lab="optics" aria-haspopup="dialog" aria-controls="mini-lab">
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-optics.webp" alt="" width="64" height="64">
+          <strong>빛을 비춰 봐요</strong>
+        </button>
+        <button type="button" class="expedition-activity" data-mini-lab="led" aria-haspopup="dialog" aria-controls="mini-lab">
+          <img class="expedition-activity-icon" src="assets/mini-lab/icon-led.webp" alt="" width="64" height="64">
+          <strong>LED를 켜라</strong>
         </button>
       </div>
     </dialog>
   </main>
+
+  <dialog id="mini-lab" aria-labelledby="mini-lab-title">
+    <div class="mini-lab-header">
+      <div class="mini-lab-heading">
+        <img id="mini-lab-emblem" alt="" width="64" height="64">
+        <h2 id="mini-lab-title" tabindex="-1" autofocus></h2>
+      </div>
+      <form method="dialog"><button type="submit" class="mini-lab-close" aria-label="미니실험 닫기">×</button></form>
+    </div>
+    <div id="mini-lab-body"></div>
+  </dialog>
 
   <dialog id="speed-quiz" aria-labelledby="speed-quiz-title">
     <div class="speed-quiz-header">

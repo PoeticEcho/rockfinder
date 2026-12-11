@@ -82,6 +82,9 @@ const SFX = {
       this.tone(240, 0.25, 'sawtooth', 0.14, 0.08);
     } else if (kind === 'streak') {
       this.noise(0.32, 0.08, 2200);
+    } else if (kind === 'splash') {
+      this.noise(0.18, 0.08, 2550, 0.17);
+      this.tone(195, 0.19, 'sine', 0.10, 0.18);
     } else if (kind === 'correct') {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.09));
     } else if (kind === 'incorrect') {

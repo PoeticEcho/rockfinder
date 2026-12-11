@@ -4,7 +4,7 @@
 
 [암석 탐험대 플레이 (GitHub Pages)](https://poeticecho.github.io/rockfinder/) · [암석 탐험대 플레이](https://findrock.zap15.chatgpt.site/) · [코드·에셋과 GitHub용 파일 다운로드](https://findrock.zap15.chatgpt.site/source/)
 
-도감에는 암석·광물 30종이 있습니다. 표본마다 관찰 이미지와 쓰임새 카드 3장을 볼 수 있어요. 29번 달마시안 재스퍼에서는 판매 이름과 화성암 분류를 비교하고, 30번 흑요석은 현무암과 나란히 놓고 겉면과 깨진 단면을 관찰합니다.
+도감에는 암석·광물 32종이 있습니다. 표본마다 관찰 이미지와 쓰임새 카드 3장을 볼 수 있어요. 29번 달마시안 재스퍼에서는 판매 이름과 화성암 분류를 비교하고, 30번 흑요석은 현무암과 나란히 놓고 겉면과 깨진 단면을 관찰합니다.
 
 [25종 과학 검증 기록](dist/source/rock-explorers-science-audit.md)에 교육과정 근거와 표본별 실험 설명, 쓰임새 카드 검토 결과를 정리했습니다. 같은 문서를 [소스 다운로드 페이지](https://findrock.zap15.chatgpt.site/source/)에서 개별 파일로 받을 수 있습니다.
 
@@ -60,6 +60,14 @@
 
 보내 주신 두 문제 목록에서 같은 단서로 같은 답을 묻는 문항을 통합했습니다. 문항·힌트·풀이와 선택지는 `dist/js/speed-questions.mjs`에서 편집합니다. 흑백 알갱이의 섬록암 쓰임새 문항에는 루브르가 섬록암으로 분류한 구데아 조각상을 사용했습니다. 함무라비 법전 비석의 재질은 루브르 기록상 현무암입니다. [구데아 조각상](https://collections.louvre.fr/en/ark:/53355/cl010119653) · [함무라비 법전](https://collections.louvre.fr/en/ark:/53355/cl010174436)
 
+## 미니실험
+
+- **물에 뜰까?** 부석 1점과 가라앉는 표본 3점을 매번 섞습니다. 처음 뜨는 마른 부석 표본으로 빈 공간과 전체 밀도의 관계를 보여 줍니다. 물방울과 기포는 표본이 물에 들어갈 때의 연출입니다.
+- **빛을 비춰 봐요**에서는 맑은 방해석·수정·백운모 아래의 글자, 점, 격자를 바꿔 봅니다. 방해석을 돌려 제자리에 있는 상과 움직이는 상을 비교하고, 편광판을 결정 기준 0° 또는 90°로 놓아 두 상을 하나씩 볼 수 있습니다. 도감의 방해석과 자유실험에도 같은 모형을 제공합니다.
+- **LED를 켜라**에서는 무작위로 나온 마른 표본 네 점을 골라 회로에 연결합니다. 금과 자철석은 이 모형에서 LED가 켜지는 사례이며, 황철석은 약하게 켜지는 사례입니다. 구리와 흑연은 별도로 시험할 수 있습니다. 실제 전류는 구성, 불순물, 표면, 접촉 상태와 회로에 따라 달라집니다. LED가 꺼져 있다는 관찰만으로 전류가 전혀 없다고 판단할 수 없습니다.
+
+[방해석을 돌릴 때 두 상의 변화](https://micro.magnet.fsu.edu/primer/java/scienceopticsu/polarizedlight/icelandspar/index.html) · [방해석과 편광판](https://sciencedemonstrations.fas.harvard.edu/presentations/double-refraction) · [부석의 형성과 뜨는 까닭](https://volcanoes.usgs.gov/volcanic_ash/glossary/pumice.html) · [광물과 광석의 전기 저항 범위](https://stacks.cdc.gov/view/cdc/235187/cdc_235187_DS1.pdf#page=79) · [광물별 전기 저항 자료](https://journals.asm.org/doi/reader/tables/10.1128/mbio.00838-26)
+
 ## 도감에 새 표본 추가
 
 [새 표본 작업지시서](dist/source/specimen-kit/specimen-addition-guide.md)와 [공작석 JSON 예시](dist/source/specimen-kit/malachite.example.json)를 사용합니다. 입력 폴더에 표본 사진 3장, 망치 실험 뒤 이미지 3장, 쓰임새 삽화 3장, `specimen.json`을 준비한 뒤 `node scripts/add-specimen.mjs --check <표본폴더>`로 검증하고 `node scripts/add-specimen.mjs <표본폴더>`로 등록합니다. 도감의 마지막 번호로 추가되며 자유실험과 수석 탐정·시간 제한 수사에 연결됩니다. 발견 수와 전체 표본 수는 같은 도감 목록에서 계산합니다.
@@ -78,6 +86,7 @@
 | 표본 물성과 실험 표시 | `dist/js/specimens.mjs`, `dist/js/additional-rocks.mjs`, `dist/js/specimen-properties.mjs` |
 | 도감·자유실험 설명과 쓰임새 | `dist/js/specimen-learning.mjs`, `dist/js/field-notes.mjs`, `dist/js/use-card-data.mjs` |
 | 도구와 패널 PNG | `dist/assets/interface/` |
+| 실험실 메뉴 그림과 미니실험 장비 | `dist/assets/mini-lab/`, `dist/mini-lab.css`, `dist/js/mini-lab.mjs`, `dist/js/optics.mjs` |
 | 공유 이미지와 파비콘 | `dist/og.png`, `dist/favicon.ico`, `dist/favicon.png` |
 
 ## 과학송과 실험

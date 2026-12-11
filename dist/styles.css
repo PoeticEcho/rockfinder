@@ -438,11 +438,6 @@
 #guide-grid .guide-name h3 { font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; }
 .field-notes { display: grid; gap: 7px; }
 .field-notes > div { border: 1px solid #d5e6e4; background: #f2f8f7; border-radius: 8px; padding: 6px 9px; }
-.calcite-demo { padding: 8px; border: 1px solid #b9d5de; border-radius: 8px; background: #f0f9fc; }
-.calcite-demo summary { cursor: pointer; font-weight: 800; }
-.calcite-model { position: relative; display: grid; place-items: center; height: 48px; margin: 4px 0; background: white; color: #193a55; font-size: 23px; font-weight: 800; }
-.calcite-model span:last-child { position: absolute; transform: translate(7px, 4px); opacity: .55; }
-.calcite-model::before { position: absolute; content: ""; width: 112px; height: 33px; background: #9fe5f43c; border: 1px solid #6ca7b4; transform: skew(-25deg); }
 @media (max-width: 767px) {
   .candidate .pick small { font-size: 9px; }
   .empty-clue, .clue-card { height: 65px; }

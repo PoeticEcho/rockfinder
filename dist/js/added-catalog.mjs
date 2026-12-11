@@ -310,5 +310,119 @@ export const addedCatalog = [
         "url": "https://home.nps.gov/articles/archeology-obsidian-mvp-yellowstone-stones.htm"
       }
     ]
+  },
+  {
+    "id": "pumice",
+    "name": "부석",
+    "en": "Pumice",
+    "category": "화성암",
+    "subcat": "다공질 화산암",
+    "overview": "화산이 분출할 때 녹아 있던 기체가 거품을 만들고, 거품이 많은 물질이 빠르게 식으면 구멍이 빽빽한 부석이 생길 수 있어요. 이 마른 표본은 빈 공간이 많아 물에 처음 넣으면 떠요. 부석에 물이 스며들면 가라앉을 수도 있어요.",
+    "compare": "도감의 흑요석 표본은 치밀하고 유리처럼 빛나요. 부석은 유리질 물질에 작은 구멍이 빽빽해 겉모습이 달라요. 현무암에도 구멍이 있는 표본이 있으니 구멍의 양과 같은 크기에서의 무게를 함께 살펴보세요.",
+    "observation": {
+      "trait": "밝은 바탕에 빽빽한 기체 구멍",
+      "explanation": "새로 깨진 면에도 작은 구멍이 많아요. 분출 때 생긴 기체 방울의 자리가 돌 안에 남은 거예요.",
+      "question": "부석과 흑요석 두 표본을 같은 크기로 골랐을 때, 어느 쪽이 더 가벼울까요?"
+    },
+    "experiments": {
+      "hardness": 5.5,
+      "magnetic": false,
+      "acid": false,
+      "hammer_type": "fracture",
+      "hammerDetail": "이 모의 표본은 울퉁불퉁하게 부서져요. 안쪽에도 작은 구멍이 촘촘히 보여요.",
+      "streakPlate": "loose-grains"
+    },
+    "brokenPhotos": true,
+    "uses": [
+      {
+        "title": "가벼운 건축 블록",
+        "caption": "구멍이 많은 부석을 골재로 섞어 가벼운 건축 블록을 만들 수 있어요.",
+        "alt": "구멍 많은 밝은 부석과 가벼운 건축 블록 그림"
+      },
+      {
+        "title": "표면을 다듬는 연마재",
+        "caption": "부석의 거친 입자로 재료의 표면을 문질러 다듬기도 해요.",
+        "alt": "부석과 연마해 매끈해진 표면을 보여 주는 그림"
+      },
+      {
+        "title": "화분 흙에 섞는 재료",
+        "caption": "부석 알갱이를 화분 흙에 섞으면 알갱이 사이로 물과 공기가 오갈 공간이 생겨요.",
+        "alt": "밝은 부석 알갱이가 섞인 화분 흙과 식물 뿌리 그림"
+      }
+    ],
+    "imageCredit": "지질 자료를 참고해 만든 학습용 재현 이미지입니다.",
+    "sources": [
+      {
+        "title": "미국 지질조사국 · 부석의 형성과 뜨는 까닭",
+        "url": "https://volcanoes.usgs.gov/volcanic_ash/glossary/pumice.html"
+      },
+      {
+        "title": "오리건 지질광물산업부 · 부석에 물이 스며들 때",
+        "url": "https://pubs.oregon.gov/dogami/sp/SP-25.pdf#page=10"
+      },
+      {
+        "title": "미국 지질조사국 · 부석의 쓰임새",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/pumice-and-pumicite-statistics-and-information"
+      }
+    ]
+  },
+  {
+    "id": "muscovite",
+    "name": "백운모",
+    "en": "Muscovite",
+    "category": "광물",
+    "subcat": "운모 무리",
+    "overview": "백운모는 빛을 받으면 은빛이나 진주빛으로 반짝이는 운모예요. 결정 구조가 얇은 층을 이루어서 책장처럼 한 방향으로 얇게 쪼개져요. 얇게 떼어 낸 판은 뒤가 비칠 수 있어요.",
+    "compare": "맑은 방해석과 수정도 빛이 통과하지만 백운모는 아주 얇은 판을 떼어 낼 수 있어요. 맑은 방해석을 글자 위에 놓아 비교하면 이 모형에서는 글자가 어긋나 두 겹으로 보여요. 백운모 판은 빛이 비쳐도 전기가 잘 통하지 않아요.",
+    "observation": {
+      "trait": "은빛 판이 책장처럼 겹침",
+      "explanation": "얇게 분리한 판은 가장자리로 뒤가 비치기도 해요. 표본을 돌리면 매끈한 면이 반짝여요.",
+      "question": "판 한 장을 떼어 빛에 비춘 다음 회로에 연결하면, 두 실험의 결과가 어떻게 다를까요?"
+    },
+    "experiments": {
+      "hardness": 2.5,
+      "hardnessRange": [
+        2,
+        2.5
+      ],
+      "magnetic": false,
+      "acid": false,
+      "hammer_type": "cleavage",
+      "hammerDetail": "겹친 판을 따라 얇은 조각이 분리됐어요. 한 방향으로 매우 얇게 쪼개지는 성질이 있어요.",
+      "streakPlate": "white"
+    },
+    "brokenPhotos": true,
+    "uses": [
+      {
+        "title": "전기기구의 절연재",
+        "caption": "얇은 백운모 판은 전기가 잘 통하지 않아서 전기기구의 부품 사이를 절연하는 데 썼어요.",
+        "alt": "얇은 운모 판이 전기 부품 사이에 놓인 단면 그림"
+      },
+      {
+        "title": "옛 등불의 투명한 창",
+        "caption": "얇게 떼어 낸 운모는 빛이 비치고 열에도 잘 견뎌 옛 등불이나 난로의 창에 쓰였어요.",
+        "alt": "운모 창을 통해 빛이 비치는 옛 등불 그림"
+      },
+      {
+        "title": "페인트에 섞는 운모 가루",
+        "caption": "운모를 잘게 갈아 페인트에 섞기도 해요. 얇고 작은 입자가 다른 재료와 섞여 칠의 성질을 바꿔요.",
+        "alt": "운모 가루, 붓과 페인트 통이 놓인 그림"
+      }
+    ],
+    "imageCredit": "광물 자료를 참고해 만든 학습용 재현 이미지입니다.",
+    "sources": [
+      {
+        "title": "미네소타 대학교 · 백운모의 굳기와 쪼개짐",
+        "url": "https://commonminerals.esci.umn.edu/minerals-g-m/muscovite"
+      },
+      {
+        "title": "미국 지질조사국 · 운모 판의 절연 성질",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/mica-statistics-and-information"
+      },
+      {
+        "title": "Minerals Education Coalition · 운모의 쓰임새",
+        "url": "https://mineralseducationcoalition.org/minerals-database/mica/"
+      }
+    ]
   }
 ];

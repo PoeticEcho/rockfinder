@@ -2,15 +2,15 @@
 
 도감과 자유실험에서 암석·광물의 성질을 비교하는 한국어 학습 게임입니다. 도감의 화성암 탭에서는 대표 화성암 6종을 알갱이 크기와 색 경향으로 비교할 수 있습니다. 기초 수사, 모스 기준 광물 10종, 심화 수사, 시간 제한 수사, 스피드 퀴즈, 도감, 자유실험과 과학송을 제공합니다.
 
-[암석 탐험대 플레이 (GitHub Pages)](https://poeticecho.github.io/rockfinder/) · [암석 탐험대 플레이](https://findrock.zap15.chatgpt.site/) · [코드·에셋과 GitHub용 파일 다운로드](https://findrock.zap15.chatgpt.site/source/)
+**[암석 탐험대 플레이](https://stonedex.vercel.app/)** · [GitHub Pages 미러](https://poeticecho.github.io/rockfinder/) · [코드·에셋과 GitHub용 파일 다운로드](https://stonedex.vercel.app/source/)
 
 도감에는 암석·광물 32종이 있습니다. 표본마다 관찰 이미지와 쓰임새 카드 3장을 볼 수 있어요. 29번 달마시안 재스퍼에서는 판매 이름과 화성암 분류를 비교하고, 30번 흑요석은 현무암과 나란히 놓고 겉면과 깨진 단면을 관찰합니다.
 
-[25종 과학 검증 기록](dist/source/rock-explorers-science-audit.md)에 교육과정 근거와 표본별 실험 설명, 쓰임새 카드 검토 결과를 정리했습니다. 같은 문서를 [소스 다운로드 페이지](https://findrock.zap15.chatgpt.site/source/)에서 개별 파일로 받을 수 있습니다.
+[25종 과학 검증 기록](dist/source/rock-explorers-science-audit.md)에 교육과정 근거와 표본별 실험 설명, 쓰임새 카드 검토 결과를 정리했습니다. 같은 문서를 [소스 다운로드 페이지](https://stonedex.vercel.app/source/)에서 개별 파일로 받을 수 있습니다.
 
 ## GitHub Pages에 게시하기
 
-1. [소스 ZIP](https://findrock.zap15.chatgpt.site/source/)을 같은 폴더에 모두 풀고 게임 소스의 `dist/` **안에 있는 파일과 폴더 전체**를 배포할 브랜치의 루트에 복사합니다. `index.html`, `assets/`, `js/`, CSS 파일의 상대 위치를 유지합니다. Jekyll 처리를 생략하려면 같은 위치에 빈 `.nojekyll` 파일을 둡니다.
+1. [소스 ZIP](https://stonedex.vercel.app/source/)을 같은 폴더에 모두 풀고 게임 소스의 `dist/` **안에 있는 파일과 폴더 전체**를 배포할 브랜치의 루트에 복사합니다. `index.html`, `assets/`, `js/`, CSS 파일의 상대 위치를 유지합니다. Jekyll 처리를 생략하려면 같은 위치에 빈 `.nojekyll` 파일을 둡니다.
 2. 저장소에서 **Settings → Pages → Build and deployment**를 열고 **Deploy from a branch**를 선택합니다.
 3. 배포할 브랜치(예: `main`)와 **/(root)**를 선택한 뒤 **Save**를 누릅니다. 게시 주소는 같은 화면에서 확인할 수 있습니다.
 
@@ -19,7 +19,7 @@
 ## 공유 이미지 설정
 
 - **GitHub 저장소 링크**에 표시되는 미리보기는 저장소 **Settings → General → Social preview**에서 내려받은 `og.png`를 업로드해 설정합니다.
-- **GitHub Pages 게임 링크**의 미리보기는 `index.html` 안의 `og:image`와 `twitter:image` 값으로 설정합니다. 자체 이미지를 사용하려면 배포 폴더의 `og.png`를 가리키는 전체 HTTPS 주소를 두 곳에 입력하세요. 예를 들어 프로젝트가 `findrock` 저장소라면 `https://USERNAME.github.io/findrock/og.png` 형태입니다.
+- **GitHub Pages 게임 링크**의 미리보기는 `index.html` 안의 `og:image`와 `twitter:image` 값으로 설정합니다. 자체 이미지를 사용하려면 배포 폴더의 `og.png`를 가리키는 전체 HTTPS 주소를 두 곳에 입력하세요. 현재 대표 주소 기준 값은 `https://stonedex.vercel.app/og.png`입니다.
 
 [GitHub 저장소 소셜 미리보기 설정 안내](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)
 
